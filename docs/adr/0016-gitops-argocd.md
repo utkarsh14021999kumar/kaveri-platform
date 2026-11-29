@@ -25,3 +25,6 @@ Phase 2 needs a pull-based deployment model for DEV: the cluster converges on a 
 - Flux CD: comparable; Argo CD chosen for its UI and app-of-apps visibility for reviewers.
 - Push-based kubectl or helm from each CI pipeline: no drift correction and cluster write access from every app pipeline. Rejected.
 - Remote kustomize base pointing at kaveri-boutique: smaller repository, but rendering would depend on a second repository at sync time. Rejected for DEV; revisit with a release process.
+
+## Addendum 1 (2026-11-29): dedicated platform add-ons identity
+The first install failed because the Terraform deployer has roles/container.clusterAdmin (cluster management) but no in-cluster object rights (P2-25). Decision: a separate service account, kaveri-platform-addons, with roles/container.admin, trusted only for kaveri-platform jobs in environment dev, used only by platform-addons-dev. The Terraform deployer is not widened. Residual risk: project-scoped container.admin; narrowing via IAM conditions or Kubernetes RBAC is planned for the security-hardening phase.
