@@ -22,6 +22,7 @@ New ADRs: copy the template below into `NNNN-short-title.md` and open a PR.
 | [0014](0014-application-repository-import.md) | Application repository: pinned upstream import, DEV service scope | Accepted |
 | [0015](0015-application-ci.md) | Application CI pipeline | Accepted |
 | [0016](0016-gitops-argocd.md) | GitOps delivery with Argo CD | Accepted |
+| [0017](0017-gitops-promotion-and-dev-ingress.md) | GitOps promotion identity and DEV ingress | Accepted |
 
 ## Template
 
