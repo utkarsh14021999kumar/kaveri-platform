@@ -48,3 +48,27 @@ resource "google_service_account_iam_member" "ci_image_pusher_wif" {
   role               = "roles/iam.workloadIdentityUser"
   member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/attribute.repository_id/${var.boutique_repository_id}"
 }
+
+# Platform add-ons identity (ADR-0016 addendum, P2-25): installs in-cluster platform software (Argo CD)
+# through platform-addons-dev only. Separate from the Terraform deployer (separation of duties).
+resource "google_service_account" "platform_addons" {
+  project      = var.project_id
+  account_id   = "kaveri-platform-addons"
+  display_name = "KAVERI platform add-ons (in-cluster installs)"
+  description  = "Used only by platform-addons-dev in environment dev to install in-cluster platform software."
+  depends_on   = [google_project_service.identity_apis]
+}
+
+# Same trust pattern as the deployer: only jobs in the approved dev environment of kaveri-platform.
+resource "google_service_account_iam_member" "platform_addons_wif" {
+  service_account_id = google_service_account.platform_addons.name
+  role               = "roles/iam.workloadIdentityUser"
+  member             = "principal://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/subject/${local.github_sub_prefix}:environment:dev"
+}
+
+# In-cluster object rights (Secrets, CRDs, RBAC) that Helm needs; the Terraform deployer keeps clusterAdmin only.
+resource "google_project_iam_member" "platform_addons_container_admin" {
+  project = var.project_id
+  role    = "roles/container.admin"
+  member  = "serviceAccount:${google_service_account.platform_addons.email}"
+}

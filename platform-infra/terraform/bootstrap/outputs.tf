@@ -43,3 +43,8 @@ output "boutique_wif_provider" {
   description = "Full resource name of the kaveri-boutique WIF provider (GitHub variable GCP_WIF_PROVIDER in kaveri-boutique)."
   value       = google_iam_workload_identity_pool_provider.github_boutique.name
 }
+
+output "platform_addons_service_account" {
+  description = "In-cluster platform add-ons identity (GitHub variable GCP_ADDONS_SA in kaveri-platform)."
+  value       = google_service_account.platform_addons.email
+}
