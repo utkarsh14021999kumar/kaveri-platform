@@ -1,8 +1,13 @@
 name: terraform-apply-dev
 
-# Phase 1: manual trigger only, plan-only by default.
-# Automatic apply on merge to main is enabled in Phase 2 (DEV hardened + budget alerts in place).
+# 2.21 (ADR-0018): runs on every merge to main that touches DEV Terraform, and on manual dispatch.
+# The apply job always waits for the dev environment approval; dispatch without apply=true stays plan-only.
 on:
+  push:
+    branches: [main]
+    paths:
+      - "platform-infra/terraform/environments/dev/**"
+      - "platform-infra/terraform/modules/**"
   workflow_dispatch:
     inputs:
       apply:
@@ -84,7 +89,7 @@ jobs:
   apply:
     name: Apply DEV (deployer, approval required)
     needs: plan
-    if: needs.plan.outputs.has_changes == 'true' && inputs.apply
+    if: needs.plan.outputs.has_changes == 'true' && (github.event_name == 'push' || inputs.apply)
     runs-on: ubuntu-latest
     environment: dev
     permissions:
