@@ -16,3 +16,8 @@
 - I5 Confirm GCS access-log objects arrive in tfstate-access/ (end-to-end proof for #19).
 ## Dependencies
 - D1 GitHub (Actions, rulesets), Google Cloud APIs, Infracost SaaS, container registries (ghcr.io, Docker Hub, quay.io).
+
+## Phase 2 close-out update (2026-12-01)
+- R: DEV cost while running (INR ~4.5-5/h) - mitigated by kaveri-dev down/up; nightly auto-pause in Phase 3.
+- R: single maintainer approves own changes - accepted limitation; bot-authored promotion PRs reduce it for deployments.
+- I: #38 and #56 carried to Phase 4; tokens expire 2026-12-23/25 - rotation ticket due 2026-12-15.
