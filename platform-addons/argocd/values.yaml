@@ -3,6 +3,9 @@ global:
   nodeSelector:
     cloud.google.com/gke-nodepool: kaveri-dev-system-pool
 configs:
+  cm:
+    # 2.21 (ADR-0018): detect Git changes within ~60 s instead of ~180 s (no public webhook in DEV).
+    timeout.reconciliation: 60s
   params:
     # No ingress: the API server is reached by port-forward through the DNS endpoint only.
     server.insecure: true
@@ -11,6 +14,9 @@ dex:
 notifications:
   enabled: false
 controller:
+  podAnnotations:
+    # Changing this value restarts the controller so it reads the argocd-cm change above.
+    kaveri.io/config-rev: "2.21-reconcile-60s"
   resources:
     requests: {cpu: 100m, memory: 256Mi}
 repoServer:
