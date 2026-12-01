@@ -23,6 +23,7 @@ New ADRs: copy the template below into `NNNN-short-title.md` and open a PR.
 | [0015](0015-application-ci.md) | Application CI pipeline | Accepted |
 | [0016](0016-gitops-argocd.md) | GitOps delivery with Argo CD | Accepted |
 | [0017](0017-gitops-promotion-and-dev-ingress.md) | GitOps promotion identity and DEV ingress | Accepted |
+| [0018](0018-dev-operations-automation.md) | DEV operations automation | Accepted |
 
 ## Template
 

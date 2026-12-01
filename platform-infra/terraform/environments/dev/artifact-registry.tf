@@ -15,9 +15,10 @@ module "artifact_registry" {
     immutable_tags = true
   }
 
-  cleanup_policy_dry_run = true
+  cleanup_policy_dry_run = false
 
-  # 2.14: KEEP wins over DELETE. Dry run first; enforce after reviewing at least one daily cycle.
+  # 2.14 (ADR-0018): enforced. KEEP wins over DELETE: the newest 10 versions of every image are always kept
+  # (covers the deployed digest and its rollback target); older tagged builds are deleted after 14 days.
   cleanup_policies = {
     "keep-last-10" = {
       action               = "KEEP"
@@ -27,9 +28,9 @@ module "artifact_registry" {
       action    = "DELETE"
       condition = { tag_state = "UNTAGGED", older_than = "604800s" }
     }
-    "delete-tagged-90d" = {
+    "delete-tagged-14d" = {
       action    = "DELETE"
-      condition = { tag_state = "TAGGED", older_than = "7776000s" }
+      condition = { tag_state = "TAGGED", older_than = "1209600s" }
     }
   }
 
